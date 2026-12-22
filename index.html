@@ -3721,6 +3721,40 @@ src="https://www.facebook.com/tr?id=1150871427576695&ev=PageView&noscript=1"
   else initMotion();
 })();
 </script>
+<!-- Meta Pixel: eventos de conversão nos cliques que interessam ao
+     restaurante — telefonar/reservar, redes sociais e como chegar.
+     Protegidos: se o Pixel for bloqueado, a página nunca parte. -->
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    if (typeof fbq !== 'function') return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (/^tel:/i.test(href)) {
+      fbq('track', 'Contact');
+      return;
+    }
+    var host = '', path = '';
+    try {
+      var url = new URL(a.href);
+      host = url.hostname.toLowerCase();
+      path = url.pathname.toLowerCase();
+    } catch (err) { return; }
+    if (host === 'instagram.com' || host.endsWith('.instagram.com')) {
+      fbq('trackCustom', 'CliqueRedesSociais', { rede: 'instagram' });
+    } else if (host === 'facebook.com' || host.endsWith('.facebook.com')) {
+      fbq('trackCustom', 'CliqueRedesSociais', { rede: 'facebook' });
+    } else if (host === 'waze.com' || host.endsWith('.waze.com')) {
+      fbq('trackCustom', 'CliqueComoChegar', { app: 'waze' });
+    } else if (host === 'maps.app.goo.gl' || host.startsWith('maps.google.') ||
+               ((host === 'google.com' || host.endsWith('.google.com') ||
+                 host.startsWith('google.')) && path.startsWith('/maps'))) {
+      fbq('trackCustom', 'CliqueComoChegar', { app: 'google_maps' });
+    }
+  });
+})();
+</script>
 <!-- Estatísticas GoatCounter: sem cookies, sem dados pessoais; cliques em telefonar/Instagram/Facebook/Maps/Waze contados como eventos -->
 <script data-goatcounter="https://ribeirada.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
