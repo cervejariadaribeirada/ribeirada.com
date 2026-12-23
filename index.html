@@ -644,7 +644,7 @@ section[id]{scroll-margin-top:104px}
 .cal-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
   gap:8px 18px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
 .cal-foot .status{color:var(--deep);font-size:.9rem}
-.cal-today{font-size:.82rem;font-weight:700;color:var(--muted);text-transform:capitalize}
+.cal-today{font-size:.82rem;font-weight:700;color:var(--muted)}
 @media (max-width:860px){.visite{gap:42px}
 .cal{justify-self:stretch;max-width:none;padding:22px 16px 18px;border-radius:22px}
 .cal-title{font-size:1.6rem}
@@ -915,7 +915,7 @@ html[lang="zh"] .serif,html[lang="zh"] .motto,html[lang="zh"] .reel .cap{font-fa
 
 /* calendário alinhado + sexta de Natal temática */
 .cal-day{min-height:94px;justify-content:flex-start}
-.cal-mark{height:18px;display:flex;align-items:center}
+.cal-mark{height:18px;display:flex;align-items:center;justify-content:center}.cal-mark svg{display:block}
 .cal-state{margin-top:auto;padding-bottom:3px}
 .cal-day.natal{background:linear-gradient(180deg,#123524,#1d4a32);border-color:#c9a24b;color:#fff;overflow:hidden}
 .cal-day.natal .cal-dow{color:#f3d98b}
@@ -1207,13 +1207,13 @@ src="https://www.facebook.com/tr?id=1150871427576695&ev=PageView&noscript=1"
           <span class="cal-hours">12:00H–23:30H</span>
         </div>
         <div class="cal-week" aria-hidden="true">
-          <div class="cal-day" data-day="1"><span class="cal-dow" data-i18n="dow_mon">Seg</span><span class="cal-mark">✓</span><span class="cal-state" data-i18n="cal_open">Aberto</span></div>
-          <div class="cal-day" data-day="2"><span class="cal-dow" data-i18n="dow_tue">Ter</span><span class="cal-mark">✓</span><span class="cal-state" data-i18n="cal_open">Aberto</span></div>
-          <div class="cal-day closed" data-day="3"><span class="cal-dow" data-i18n="dow_wed">Qua</span><span class="cal-mark">✕</span><span class="cal-state" data-i18n="cal_closed">Fechado</span></div>
-          <div class="cal-day" data-day="4"><span class="cal-dow" data-i18n="dow_thu">Qui</span><span class="cal-mark">✓</span><span class="cal-state" data-i18n="cal_open">Aberto</span></div>
-          <div class="cal-day" data-day="5"><span class="cal-dow" data-i18n="dow_fri">Sex</span><span class="cal-mark">✓</span><span class="cal-state" data-i18n="cal_open">Aberto</span></div>
-          <div class="cal-day" data-day="6"><span class="cal-dow" data-i18n="dow_sat">Sáb</span><span class="cal-mark">✓</span><span class="cal-state" data-i18n="cal_open">Aberto</span></div>
-          <div class="cal-day" data-day="0"><span class="cal-dow" data-i18n="dow_sun">Dom</span><span class="cal-mark">✓</span><span class="cal-state" data-i18n="cal_open">Aberto</span></div>
+          <div class="cal-day" data-day="1"><span class="cal-dow" data-i18n="dow_mon">Seg</span><span class="cal-mark"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span class="cal-state" data-i18n="cal_open">Aberto</span></div>
+          <div class="cal-day" data-day="2"><span class="cal-dow" data-i18n="dow_tue">Ter</span><span class="cal-mark"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span class="cal-state" data-i18n="cal_open">Aberto</span></div>
+          <div class="cal-day closed" data-day="3"><span class="cal-dow" data-i18n="dow_wed">Qua</span><span class="cal-mark"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></span><span class="cal-state" data-i18n="cal_closed">Fechado</span></div>
+          <div class="cal-day" data-day="4"><span class="cal-dow" data-i18n="dow_thu">Qui</span><span class="cal-mark"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span class="cal-state" data-i18n="cal_open">Aberto</span></div>
+          <div class="cal-day" data-day="5"><span class="cal-dow" data-i18n="dow_fri">Sex</span><span class="cal-mark"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span class="cal-state" data-i18n="cal_open">Aberto</span></div>
+          <div class="cal-day" data-day="6"><span class="cal-dow" data-i18n="dow_sat">Sáb</span><span class="cal-mark"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span class="cal-state" data-i18n="cal_open">Aberto</span></div>
+          <div class="cal-day" data-day="0"><span class="cal-dow" data-i18n="dow_sun">Dom</span><span class="cal-mark"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span class="cal-state" data-i18n="cal_open">Aberto</span></div>
         </div>
         <p class="cal-special" id="calSpecial" hidden></p>
         <div class="cal-foot">
@@ -2007,6 +2007,8 @@ src="https://www.facebook.com/tr?id=1150871427576695&ev=PageView&noscript=1"
       el.textContent = JSON.stringify(data);
     } catch (e) { /* mantém o que está no HTML */ }
   }
+  var MARK_OK = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+  var MARK_NO = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
   function renderSpecials(now){
     /* semana corrente (segunda a domingo) no calendário: só
        hoje e os dias seguintes levam a marca especial — um dia
@@ -2024,12 +2026,12 @@ src="https://www.facebook.com/tr?id=1150871427576695&ev=PageView&noscript=1"
         el.classList.add("special"); el.classList.toggle("natal", dt.m===12 && dt.d===25);
         el.classList.toggle("closed", sp.close===null);
         if (state) state.textContent = specialCellLabel(sp);
-        if (mark) mark.textContent = sp.close===null ? "✕" : "✓";
+        if (mark) mark.innerHTML = sp.close===null ? MARK_NO : MARK_OK;
       } else {
         el.classList.remove("special"); el.classList.remove("natal");
         el.classList.toggle("closed", dow===3);
         if (state) state.textContent = dow===3 ? I18N[LANG].cal_closed : I18N[LANG].cal_open;
-        if (mark) mark.textContent = dow===3 ? "✕" : "✓";
+        if (mark) mark.innerHTML = dow===3 ? MARK_NO : MARK_OK;
       }
     });
     /* nota de especiais: os anuais de Natal/fim de ano aparecem
@@ -2128,8 +2130,9 @@ src="https://www.facebook.com/tr?id=1150871427576695&ev=PageView&noscript=1"
     });
     renderSpecials(now);
     var calToday = document.getElementById("calToday");
-    if (calToday) calToday.textContent = ({pt:"Hoje · ",en:"Today · ",zh:"今天 · ",es:"Hoy · ",fr:"Aujourd’hui · ",de:"Heute · "}[LANG]) +
-      WEEKDAYS[LANG][now.day].replace("\u2011", "-");
+    if (calToday){ var wdToday = WEEKDAYS[LANG][now.day].replace("\u2011", "-");
+      if (LANG==="pt") wdToday = wdToday.charAt(0).toUpperCase()+wdToday.slice(1);
+      calToday.textContent = ({pt:"Hoje · ",en:"Today · ",zh:"今天 · ",es:"Hoy · ",fr:"Aujourd’hui · ",de:"Heute · "}[LANG]) + wdToday; }
     var ano = document.getElementById("ano");
     if (ano) ano.textContent = now.year;
   }
