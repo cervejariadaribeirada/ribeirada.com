@@ -628,7 +628,7 @@ section[id]{scroll-margin-top:104px}
   background:var(--cream);color:var(--deep);text-align:center}
 .cal-dow{font-size:.72rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
 .cal-mark{font-size:.95rem;line-height:1;color:var(--green);font-weight:900}
-.cal-state{font-size:.6rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.cal-state{font-size:.62rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--muted);white-space:pre-line;text-align:center}
 .cal-day.closed{background:#f6e7e2;border-color:#e8cfc7;color:#8a5a4e}
 .cal-day.closed .cal-mark{color:var(--red-dot)}
 .cal-day.closed .cal-state{color:#a07164}
@@ -652,7 +652,7 @@ section[id]{scroll-margin-top:104px}
 .cal-week{gap:5px}
 .cal-day{padding:11px 1px 9px;border-radius:12px;gap:4px}
 .cal-dow{font-size:.64rem;letter-spacing:.05em}
-.cal-state{font-size:.52rem;letter-spacing:0}
+.cal-state{font-size:.55rem;letter-spacing:0}
 .cal-foot .status{font-size:.86rem}
 
 }
@@ -872,7 +872,7 @@ html[lang="zh"] .serif,html[lang="zh"] .motto,html[lang="zh"] .reel .cap{font-fa
   .domingo-rule{letter-spacing:.2em;font-size:.68rem}
   .cal{padding:22px 12px 18px}
   .cal-week{gap:4px}
-  .cal-state{font-size:.47rem;letter-spacing:0}
+  .cal-state{font-size:.5rem;letter-spacing:0}
   .legal span{display:inline;white-space:nowrap}
 }
 
@@ -1955,16 +1955,16 @@ src="https://www.facebook.com/tr?id=1150871427576695&ev=PageView&noscript=1"
   /* nas células só o desvio ao horário normal (as datas estão na
      nota ao lado): rótulos curtos, sem palavras partidas */
   var SPECIAL_CELL = {
-    pt:{until:"até ",closed:"fechado",open:"aberto"},
-    en:{until:"until ",closed:"closed",open:"open"},
-    zh:{until:"至\u00A0",closed:"休息",open:"营业"},
-    es:{until:"hasta ",closed:"cerrado",open:"abierto"},
-    fr:{until:"jusqu’à ",closed:"fermé",open:"ouvert"},
-    de:{until:"bis ",closed:"zu",open:"offen"}
+    pt:{until:"até ",closed:"fechado",open:"aberto",natal:"Natal"},
+    en:{until:"until ",closed:"closed",open:"open",natal:"Christmas"},
+    zh:{until:"至\u00A0",closed:"休息",open:"营业",natal:"圣诞节"},
+    es:{until:"hasta ",closed:"cerrado",open:"abierto",natal:"Navidad"},
+    fr:{until:"jusqu’à ",closed:"fermé",open:"ouvert",natal:"Noël"},
+    de:{until:"bis ",closed:"zu",open:"offen",natal:"Weihnachten"}
   };
   function specialCellLabel(sp){
     var T = SPECIAL_CELL[LANG];
-    if (sp.close===null) return T.closed;
+    if (sp.close===null) return (sp.m===12 && sp.d===25) ? T.closed+"\n"+T.natal : T.closed;
     if (sp.close===CLOSE) return T.open;
     return T.until + fmtH(sp.close);
   }
