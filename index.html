@@ -912,6 +912,17 @@ html[lang="zh"] .serif,html[lang="zh"] .motto,html[lang="zh"] .reel .cap{font-fa
   .manifesto .big .w{transition:opacity .45s ease}
   .manifesto .big .w.lit{opacity:1}
 }
+
+/* calendário alinhado + sexta de Natal temática */
+.cal-day{min-height:94px;justify-content:flex-start}
+.cal-mark{height:18px;display:flex;align-items:center}
+.cal-state{margin-top:auto;padding-bottom:3px}
+.cal-day.natal{background:linear-gradient(180deg,#123524,#1d4a32);border-color:#c9a24b;color:#fff;overflow:hidden}
+.cal-day.natal .cal-dow{color:#f3d98b}
+.cal-day.natal .cal-mark{color:#ff9a8a}
+.cal-day.natal .cal-state{color:#fff}
+.cal-day.natal::after{content:"★";position:absolute;top:3px;right:5px;color:#f3d98b;font-size:.62rem}
+.cal-day.natal::before{content:"";position:absolute;left:50%;bottom:34px;transform:translateX(-50%);width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:18px solid rgba(243,217,139,.28)}
 </style>
 <script>if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("txt-motion");</script>
 <!-- Meta Pixel Code -->
@@ -2001,12 +2012,12 @@ src="https://www.facebook.com/tr?id=1150871427576695&ev=PageView&noscript=1"
       var mark = el.querySelector(".cal-mark");
       el.setAttribute("data-today-label", TODAY_TXT[LANG]);
       if (sp){
-        el.classList.add("special");
+        el.classList.add("special"); el.classList.toggle("natal", dt.m===12 && dt.d===25);
         el.classList.toggle("closed", sp.close===null);
         if (state) state.textContent = specialCellLabel(sp);
         if (mark) mark.textContent = sp.close===null ? "✕" : "✓";
       } else {
-        el.classList.remove("special");
+        el.classList.remove("special"); el.classList.remove("natal");
         el.classList.toggle("closed", dow===3);
         if (state) state.textContent = dow===3 ? I18N[LANG].cal_closed : I18N[LANG].cal_open;
         if (mark) mark.textContent = dow===3 ? "✕" : "✓";
