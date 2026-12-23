@@ -923,6 +923,11 @@ html[lang="zh"] .serif,html[lang="zh"] .motto,html[lang="zh"] .reel .cap{font-fa
 .cal-day.natal .cal-state{color:#fff}
 .cal-day.natal::after{content:"★";position:absolute;top:3px;right:5px;color:#f3d98b;font-size:.62rem}
 .cal-day.natal::before{content:"";position:absolute;left:50%;bottom:34px;transform:translateX(-50%);width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:18px solid rgba(243,217,139,.28)}
+
+/* calendário: altura e letra rigorosamente iguais */
+.cal-day{height:104px;min-height:104px;box-sizing:border-box}
+.cal-day .cal-state{font-size:.58rem!important;font-weight:700!important;line-height:1.3!important}
+@media (max-width:860px){.cal-day{height:100px;min-height:100px}.cal-day .cal-state{font-size:.54rem!important}}
 </style>
 <script>if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("txt-motion");</script>
 <!-- Meta Pixel Code -->
