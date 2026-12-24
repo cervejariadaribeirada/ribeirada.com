@@ -931,6 +931,13 @@ html[lang="zh"] .serif,html[lang="zh"] .motto,html[lang="zh"] .reel .cap{font-fa
 
 /* hoje sem crescer: mesma caixa das outras */
 .cal-day.today{transform:none!important;height:104px!important;min-height:104px!important;max-height:104px!important;align-self:start}
+/* hoje em dia especial: fundo escuro de «hoje» ganha ao creme do especial (contraste) */
+.cal-day.today.special{background:var(--deep);border-color:var(--gold);color:#fff}
+.cal-day.today.special .cal-dow{color:#fff}
+.cal-day.today.special .cal-state{color:var(--gold-soft)}
+.cal-day.today.natal{background:linear-gradient(180deg,#123524,#1d4a32);border-color:#c9a24b;color:#fff}
+.cal-day.today.natal .cal-dow{color:#f3d98b}
+.cal-day.today.natal .cal-state{color:#fff}
 @media (max-width:860px){.cal-day.today{height:100px!important;min-height:100px!important;max-height:100px!important}}
 </style>
 <script>if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("txt-motion");</script>
