@@ -517,8 +517,8 @@ footer .motto{font-size:2.15rem;margin-top:40px}
 
 }
 /* domingo logo depois do Instagram: respiro próprio, sem buraco */
-.domingo{padding-top:clamp(76px,11vh,128px)}
-@media (max-width:860px){.domingo{padding-top:68px}
+.domingo{padding-top:clamp(48px,7vh,80px)}
+@media (max-width:860px){.domingo{padding-top:44px}
 }
 .fly-marker-inner{display:flex;flex-direction:column;align-items:center}
 /* ===== RESERVAR MESA · o mesmo botão desde o início =====
@@ -921,7 +921,7 @@ html[lang="zh"] .serif,html[lang="zh"] .motto,html[lang="zh"] .reel .cap{font-fa
 .cal-day.natal .cal-dow{color:#f3d98b}
 .cal-day.natal .cal-mark{color:#ff9a8a}
 .cal-day.natal .cal-state{color:#fff}
-.cal-day.natal::after{content:"★";position:absolute;top:3px;right:5px;color:#f3d98b;font-size:.62rem}
+.cal-day.natal::after{content:"★";position:absolute;top:2px;right:2px;color:#f3d98b;font-size:.56rem}
 .cal-day.natal::before{content:"";position:absolute;left:50%;bottom:34px;transform:translateX(-50%);width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:18px solid rgba(243,217,139,.28)}
 
 /* calendário: altura e letra rigorosamente iguais */
@@ -1259,8 +1259,8 @@ src="https://www.facebook.com/tr?id=1150871427576695&ev=PageView&noscript=1"
   var modest = (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
                (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
   function loadVideo(v){
-    if (v && !v.getAttribute("src") && v.dataset.src){
-      v.src = v.dataset.src;
+    if (v && !v.getAttribute("src") && v.dataset.src){ v.src = v.dataset.src; try { v.load(); } catch (e) {} if (!v.dataset.reelRetry) { v.dataset.reelRetry = "1"; v.addEventListener("error", function () { if (v.dataset.reelRetried) { v.removeAttribute("src"); try { v.load(); } catch (e2) {} return; } v.dataset.reelRetried = "1"; v.removeAttribute("src"); try { v.load(); } catch (e3) {} v.src = v.dataset.src; try { v.load(); } catch (e4) {} v.play().catch(function () {}); }); }
+      /* src e load() já tratados acima */
     }
   }
 
@@ -2114,7 +2114,7 @@ src="https://www.facebook.com/tr?id=1150871427576695&ev=PageView&noscript=1"
     if (cardHours)
       cardHours.innerHTML = I18N[LANG].card_hours +
         (spToday ? "<br><b>" + specialItem(now, spToday) + "</b>" : "");
-    renderStructuredData(now);
+    var calHoursEl=document.querySelector(".cal-hours");if(calHoursEl)calHoursEl.textContent=close===null?I18N[LANG].hours_closed:"12:00H–"+fmtH(close);var noteEl=document.querySelector(".note-list");if(noteEl){if(!window.__noteOrig)window.__noteOrig={};if(!window.__noteOrig[LANG])window.__noteOrig[LANG]=noteEl.innerHTML;noteEl.innerHTML=window.__noteOrig[LANG];var noteItems=noteEl.querySelectorAll("li");if(close===null){if(noteItems[1])noteItems[1].textContent=STATUS_TXT[LANG].closedToday;if(noteItems[2])noteItems[2].style.display="none";if(noteItems[3])noteItems[3].style.display="none";}else{var noteTimes=[close-45,close-30,close];for(var ni=1;ni<=3&&ni<noteItems.length;ni++){noteItems[ni].innerHTML=noteItems[ni].innerHTML.replace(/\d{2}:\d{2}H/,fmtH(noteTimes[ni-1]));}}} renderStructuredData(now);
   }
   function renderStatus(){
     var now = lisbonNow(), s = statusOf(now);
@@ -2200,7 +2200,7 @@ src="https://www.facebook.com/tr?id=1150871427576695&ev=PageView&noscript=1"
           en.target.dataset.ratio = en.isIntersecting ? String(en.intersectionRatio) : "0";
         });
         updateReels();
-      }, {threshold:[0,0.12,0.35,0.6,0.9], rootMargin:"80px 0px 80px 0px"});
+      }, {threshold:[0,0.12,0.35,0.6,0.9], rootMargin:"600px 0px 600px 0px"});
       reelVideos.forEach(function(v){
         reelObserver.observe(v);
         v.addEventListener("canplay", updateReels);
